@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PETROPERÚ Conecta</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="barra">
+            <strong class="marca"><i aria-hidden="true"></i>PETROPERÚ <span>Conecta</span></strong>
+            <nav aria-label="Servicios">
+                <a href="#estaciones">Estaciones</a>
+                <a href="#solicitud">Abastecimiento</a>
+                <a href="#pedidos">Mis pedidos</a>
+            </nav>
+            <button id="ampliar" aria-pressed="false" aria-label="Ampliar texto">A+</button>
+        </div>
+    </header>
+    <main>
+        <div class="portada">
+            <div>
+                <small id="perfil"></small>
+                <h1 tabindex="-1"></h1>
+                <p id="bajada"></p>
+            </div>
+        </div>
+        <div class="columnas">
+            <section id="estaciones">
+                <h2>Estaciones en ruta</h2>
+                <div class="campos">
+                    <label>Ruta
+                        <select id="ruta">
+                            <option>Panamericana Sur</option>
+                            <option>Panamericana Norte</option>
+                        </select>
+                    </label>
+                    <label>Combustible
+                        <select id="producto">
+                            <option>Diésel</option>
+                            <option>Gasolina regular</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="fila">
+                    <b id="cantidad"></b>
+                    <label><input type="checkbox" id="stock"> Solo disponibles</label>
+                </div>
+                <div id="resultados"></div>
+                <details>
+                    <summary>¿De dónde vienen los precios?</summary>
+                    <p>Reporte comercial de ejemplo de las 08:30. Las estaciones, las distancias y los precios son ficticios. No se consulta tu ubicación.</p>
+                </details>
+            </section>
+
+            <section id="solicitud" hidden>
+                <div class="fila">
+                    <h2>Solicitud de suministro</h2>
+                    <span class="estado" id="fase">Paso 1 de 2</span>
+                </div>
+                <h3>Antes de continuar</h3>
+                <p>Para este ejemplo, confirma que tienes ambos documentos. No necesitas subir archivos.</p>
+                <label class="check"><input id="ficha" type="checkbox"> Ficha de la empresa</label>
+                <label class="check"><input id="orden" type="checkbox"> Orden de compra</label>
+                <div class="campos">
+                    <label>Producto
+                        <select id="tipo">
+                            <option>Diésel</option>
+                            <option>Gasolina regular</option>
+                        </select>
+                    </label>
+                    <label>Volumen en galones
+                        <input id="volumen" type="number" min="1" max="2000" value="500" required>
+                    </label>
+                </div>
+                <label>Entrega
+                    <select id="plazo">
+                        <option>Estándar · 48 horas</option>
+                        <option>Prioritaria · 24 horas</option>
+                    </select>
+                </label>
+                <p id="limite"></p>
+                <details>
+                    <summary>Uso de datos y condiciones</summary>
+                    <p>Se calcula una estimación con tarifas ficticias y pago contra entrega. El borrador se guarda solo en esta pestaña hasta cerrarla. Puedes eliminarlo. No se solicitan datos personales ni bancarios.</p>
+                </details>
+                <div class="fila">
+                    <button id="guardar">Guardar borrador</button>
+                    <button id="revisar" class="principal">Revisar solicitud →</button>
+                </div>
+                <button id="borrar" hidden>Eliminar borrador</button>
+                <p id="aviso" role="status"></p>
+            </section>
+
+            <section id="pedidos" hidden>
+                <div class="fila">
+                    <h2>Operaciones recientes</h2>
+                    <span id="pendientes" class="estado"></span>
+                </div>
+                <label>Mostrar
+                    <select id="filtro">
+                        <option>Todas las operaciones</option>
+                        <option>Requieren atención</option>
+                        <option>En curso</option>
+                        <option>Entregadas</option>
+                    </select>
+                </label>
+                <div id="operaciones"></div>
+                <p id="avisoPedido" role="status"></p>
+            </section>
+
+            <div>
+                <article aria-live="polite" id="detalle"></article>
+                <aside>
+                    <small>✦ &nbsp; IA SIMULADA</small>
+                    <h2 id="recomendacion"></h2>
+                    <p id="motivo"></p>
+                    <label id="cambio" hidden>Elige otra opción
+                        <select id="alternativas"></select>
+                    </label>
+                    <div class="fila" id="acciones">
+                        <button id="aceptar">Aceptar</button>
+                        <button id="modificar">Modificar</button>
+                        <button id="rechazar">Rechazar</button>
+                    </div>
+                    <button id="restaurar" hidden>Ver otra vez</button>
+                </aside>
+            </div>
+        </div>
+    </main>
+    <dialog aria-labelledby="pregunta">
+        <h2 id="pregunta">Revisa tu solicitud</h2>
+        <p id="resumen"></p>
+        <p>Envío simulado. No genera una compra ni un cobro.</p>
+        <div class="fila">
+            <button id="volver">Volver y corregir</button>
+            <button class="principal" id="confirmar">Confirmar solicitud</button>
+        </div>
+    </dialog>
+</body>
+</html>
